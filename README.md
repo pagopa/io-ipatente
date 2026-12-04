@@ -89,6 +89,16 @@ NEXT_PUBLIC_BFF_API_MOCKING=true
 NEXT_PUBLIC_EXT_API_MOCKING=true
 ```
 
+### Mocked FIMS user
+
+When `OIDC_MOCK_FORCED_ENABLE=true`, the mock OIDC provider returns a fictitious user. To log in with different data, override it in `.env.local` (never commit real personal data):
+
+```bash
+OIDC_MOCK_FISCAL_CODE=<fiscal-code>
+OIDC_MOCK_GIVEN_NAME=<given-name>
+OIDC_MOCK_FAMILY_NAME=<family-name>
+```
+
 ## Release management
 
 This project uses [changesets](https://github.com/changesets/changesets) to automate updating package versions, and changelogs.
