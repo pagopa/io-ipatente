@@ -177,9 +177,6 @@ const getVeicolo = (): Veicolo => ({
 });
 
 export const getMockVehicles = () =>
-  faker.helpers.arrayElement([
-    [],
-    Array.from({ length: faker.number.int({ max: 5, min: 1 }) }, () =>
-      getVeicolo(),
-    ),
-  ]);
+  Array.from({ length: faker.number.int({ max: 5, min: 1 }) }, () =>
+    getVeicolo(),
+  );
