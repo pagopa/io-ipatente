@@ -82,12 +82,9 @@ const getPagamento = (): Pagamento => ({
 });
 
 export const getMockPayments = () =>
-  faker.helpers.arrayElement([
-    [],
-    Array.from({ length: faker.number.int({ max: 5, min: 1 }) }, () =>
-      getPagamento(),
-    ),
-  ]);
+  Array.from({ length: faker.number.int({ max: 5, min: 1 }) }, () =>
+    getPagamento(),
+  );
 
 export const getMockPaymentReceipt = () => ({
   esito: {
