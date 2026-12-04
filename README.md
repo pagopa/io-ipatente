@@ -121,6 +121,9 @@ Each NextJS App uses [MSW](https://mswjs.io/), an API mocking library that allow
 4. **Check the result.** Open <http://localhost:3000>. The browser console should log `[MSW] Mocking enabled.` and each BFF call should appear as `[MSW] ... GET /api/... (200 OK)`. <http://localhost:3000/api/auth/session> should return the mocked user. If it returns `null`, open <http://localhost:3000/api/auth/signin> to start the mocked sign in.
 
 > [!NOTE]
+> When switching apps or testing sign-in from scratch, use a private browser window. To start with fresh cookies, close all private windows before opening a new one.
+
+> [!NOTE]
 > `EXT_API_MOCKING=true` and `INTEROP_API_MOCKING=true` mock the external APIs and the PDND voucher for backend development, but the server-side MSW instance starts only when the external API client is first built, which happens after the PDND voucher request. With the real BFF, the voucher request is therefore never intercepted and fails. Use `NEXT_PUBLIC_BFF_API_MOCKING=true` to run an app fully mocked.
 
 ## Release management
