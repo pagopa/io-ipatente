@@ -12,9 +12,6 @@ const getPratica = (): Pratica => ({
 });
 
 export const getMockPractices = () =>
-  faker.helpers.arrayElement([
-    [],
-    Array.from({ length: faker.number.int({ max: 5, min: 1 }) }, () =>
-      getPratica(),
-    ),
-  ]);
+  Array.from({ length: faker.number.int({ max: 5, min: 1 }) }, () =>
+    getPratica(),
+  );
