@@ -126,6 +126,16 @@ Each NextJS App uses [MSW](https://mswjs.io/), an API mocking library that allow
 > [!NOTE]
 > `EXT_API_MOCKING=true` and `INTEROP_API_MOCKING=true` mock the external APIs and the PDND voucher for backend development, but the server-side MSW instance starts only when the external API client is first built, which happens after the PDND voucher request. With the real BFF, the voucher request is therefore never intercepted and fails. Use `NEXT_PUBLIC_BFF_API_MOCKING=true` to run an app fully mocked.
 
+### Mocked FIMS user
+
+When `OIDC_MOCK_FORCED_ENABLE=true`, the mock OIDC provider returns a fictitious user. To log in with different data, override it in `.env.local` (never commit real personal data):
+
+```bash
+OIDC_MOCK_FISCAL_CODE=<fiscal-code>
+OIDC_MOCK_GIVEN_NAME=<given-name>
+OIDC_MOCK_FAMILY_NAME=<family-name>
+```
+
 ## Release management
 
 This project uses [changesets](https://github.com/changesets/changesets) to automate updating package versions, and changelogs.
